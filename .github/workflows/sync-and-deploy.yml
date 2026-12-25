@@ -1,0 +1,49 @@
+name: Sync Drive & Deploy Gallery
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # Synchronisation automatique chaque nuit à 3h UTC
+  workflow_dispatch:    # Permet de lancer la mise à jour en 1 clic
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python et les dépendances
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installer les libs Google Drive et Pillow
+        run: pip install google-api-python-client google-auth pillow
+
+      - name: Synchroniser Google Drive vers le dépôt
+        env:
+          GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+        run: python scripts/sync_drive.py
+
+      - name: Installer Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: 'latest'
+          extended: true
+
+      - name: Générer le site statique
+        run: hugo --minify
+
+      - name: Déployer sur GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+      - name: Publier
+        uses: actions/deploy-pages@v4
