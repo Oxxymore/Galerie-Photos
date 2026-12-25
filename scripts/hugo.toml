@@ -1,0 +1,3 @@
+baseURL = "https://<ton-pseudo-github>.github.io/<nom-du-depot>/"
+languageCode = "fr-fr"
+title = "Galerie Photo"
