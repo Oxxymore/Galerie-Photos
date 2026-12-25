@@ -17,8 +17,8 @@
   <div class="grid">
     {{ range (where .Site.RegularPages "Section" "galeries").ByDate.Reverse }}
       <a class="card" href="{{ .RelPermalink }}">
-        {{ with .Params.cover }}
-          <img src="{{ $.RelPermalink }}{{ . }}" alt="{{ $.Title }}">
+        {{ with .Resources.GetMatch .Params.cover }}
+        <img src="{{ .RelPermalink }}" alt="{{ $.Title }}">
         {{ end }}
         <div class="card-body">
           <strong>{{ .Title }}</strong>
