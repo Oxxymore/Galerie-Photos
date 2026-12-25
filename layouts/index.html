@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ .Site.Title }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; background: #111; color: #eee; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .card { background: #1c1c1c; border-radius: 8px; overflow: hidden; text-decoration: none; color: inherit; }
+    .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .card-body { padding: 1rem; }
+    .meta { font-size: 0.85rem; color: #aaa; margin-top: 0.4rem; }
+  </style>
+</head>
+<body>
+  <h1>{{ .Site.Title }}</h1>
+  <div class="grid">
+    {{ range (where .Site.RegularPages "Section" "galeries").ByDate.Reverse }}
+      <a class="card" href="{{ .RelPermalink }}">
+        {{ with .Params.cover }}
+          <img src="{{ $.RelPermalink }}{{ . }}" alt="{{ $.Title }}">
+        {{ end }}
+        <div class="card-body">
+          <strong>{{ .Title }}</strong>
+          <div>{{ .Params.description }}</div>
+          <div class="meta">{{ .Date.Format "02/01/2006" }} · {{ .Params.type }} · {{ .Params.materiel }}</div>
+        </div>
+      </a>
+    {{ end }}
+  </div>
+</body>
+</html>
